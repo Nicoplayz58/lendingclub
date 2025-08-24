@@ -1,0 +1,32 @@
+title: "Multilayer Perceptron Application"
+logo: assets/nico.png
+
+repository:
+  url: https://github.com/nicoplayz58/lendingclub
+  branch: main
+  path_to_book: ""
+
+html:
+  use_issues_button: true
+  use_repository_button: true
+  use_edit_page_button: true
+  extra_footer: "© 2025 Nicolás Rodríguez · Hecho con Jupyter Book"
+  announcement: "v1.0 · Demo MLP 🚀"
+  home_page_in_navbar: true
+  favicon: assets/nico.png
+
+sphinx:
+  extra_extensions:
+    - sphinxext.opengraph
+    - sphinx_multitoc_numbering
+  config:
+    html_title: "Multilayer Perceptron Application"
+    html_theme_options:
+      logo:
+        text: "Multilayer Perceptron Application"
+      navigation_with_keys: true
+      collapse_navigation: false
+    use_multitoc_numbering: true
+    ogp_site_url: "https://nicoplayz58.github.io/lendingclub/"
+    ogp_image: "assets/nico.png"
+    ogp_description_length: 200
