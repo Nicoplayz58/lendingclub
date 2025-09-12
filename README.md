@@ -9,44 +9,75 @@ El objetivo es predecir si un préstamo otorgado por la plataforma resultará en
 ---
 
 ## 🎯 Objetivo del Proyecto
-El propósito de este trabajo es **construir un modelo predictivo** capaz de identificar el riesgo de incumplimiento en préstamos, utilizando técnicas de Machine Learning y Deep Learning.  
-
-En particular:  
-- Implementamos un **Multilayer Perceptron (MLP)** para la predicción.  
-- Comparamos su desempeño frente a modelos construidos con **scikit-learn** y **PySpark**.  
-- Usamos **LIME** para interpretar las predicciones y hacer el modelo más explicable.  
+- Construir un modelo de **Multilayer Perceptron (MLP)** para predecir el riesgo crediticio en préstamos.  
+- Comparar su desempeño frente a modelos implementados con **scikit-learn** y **PySpark**.  
+- Usar **LIME** para interpretar las predicciones y aumentar la explicabilidad.  
 
 ---
 
-## 📊 Exploratory Data Analysis (EDA)
-En esta sección realizamos un análisis detallado del dataset, incluyendo:  
-- Carga y descripción inicial de los datos.  
-- Identificación de valores nulos e inconsistencias.  
-- Análisis de la distribución de la variable objetivo (Default vs Pagado).  
-- Cálculo de correlaciones entre variables clave.  
-- Visualizaciones con **histogramas y boxplots** para detectar patrones y outliers.  
+## 📊 Puntos Clave del Proyecto
 
-Este EDA nos permite comprender la naturaleza de los datos y definir las transformaciones necesarias antes de entrenar los modelos.  
+### 1. Exploratory Data Analysis (EDA)
+- Carga y descripción inicial del dataset.  
+- Distribución de la variable objetivo (**default**).  
+- Identificación de valores faltantes y variables con alta correlación.  
+- Visualizaciones con histogramas y boxplots para comprender patrones y outliers.  
+
+### 2. Identificación de Data Leakage
+- Detección de variables con información que solo estaría disponible después de un default.  
+- Eliminación de esas variables para evitar sesgos en el modelo.  
+
+### 3. Limpieza y Preparación de Datos
+- Eliminación de columnas con más del 90 % de valores nulos.  
+- Imputación:  
+  - Numéricas → con la mediana.  
+  - Categóricas → con la moda.  
+- Estandarización de variables numéricas para mejorar el entrenamiento.  
+
+### 4. Modelos
+- **Scikit-learn MLP:**  
+  - Pipeline completo con preprocesamiento, encoding, scaling, reducción de dimensionalidad y balanceo de clases.  
+  - Evaluación con métricas (Accuracy, Recall, Precision, F1, AUC) y matriz de confusión.  
+
+- **PySpark MLP:**  
+  - Pipeline adaptado a Spark con imputaciones, codificación y ensamblado de features.  
+  - Definición de capas y entrenamiento distribuido.  
+  - Evaluación sobre datos de prueba.  
+
+### 5. Interpretabilidad con LIME
+- Aplicación de **LIME** en casos específicos:  
+  - Un préstamo mal clasificado en scikit-learn.  
+  - Un préstamo correctamente clasificado en PySpark.  
+
+### 6. Comparación de Modelos
+- Métricas clave entre Scikit-learn y PySpark.  
+- Trade-off entre precisión y recall.  
+- Diferencias en tiempo de entrenamiento y escalabilidad.  
+
+### 7. Conclusiones
+- Reflexiones sobre el contexto del problema (importancia de predecir defaults).  
+- Identificación de variables más útiles.  
+- Limitaciones y oportunidades de mejora.  
 
 ---
 
 ## 🔧 Tecnologías utilizadas
 - **Python 3.10+**  
-- **scikit-learn** (modelos clásicos de ML)  
-- **PySpark** (procesamiento distribuido y MLlib)  
-- **Keras / TensorFlow** (para el Multilayer Perceptron)  
-- **pandas, numpy, matplotlib, seaborn** (EDA y análisis)  
-- **LIME** (explicabilidad de los modelos)  
-- **Jupyter Book** (documentación del proyecto)  
-- **GitHub Pages** (despliegue del libro)  
+- **scikit-learn**  
+- **PySpark**  
+- **Keras / TensorFlow**  
+- **pandas, numpy, matplotlib, seaborn**  
+- **LIME**  
+- **Jupyter Book** (documentación)  
+- **GitHub Pages** (despliegue)  
 
 ---
 
-## 📂 Estructura del repositorio
+## 📂 Estructura del Repositorio
 - `notebooks/` → Jupyter Notebooks con el análisis y los modelos.  
 - `scripts/` → Código modular para preprocesamiento y entrenamiento.  
-- `docs/` → Jupyter Book compilado para despliegue en GitHub Pages.  
-- `_config.yml` y `_toc.yml` → Configuración del Jupyter Book.  
+- `docs/` → Jupyter Book compilado.  
+- `_config.yml` y `_toc.yml` → Configuración del libro.  
 - `README.md` → Este archivo de presentación.  
 
 ---
